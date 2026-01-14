@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Killer_Of_MAX.MainPage"
+             Title="Killer Of MAX">
+
+    <Grid RowDefinitions="Auto,*" Padding="0">
+
+        <Grid Grid.Row="0" RowDefinitions="Auto,Auto" Padding="10" RowSpacing="5" BackgroundColor="LightBlue">
+            <Label Grid.Row="0"
+                   Text="Список собеседников" 
+                   FontSize="18" 
+                   FontAttributes="Bold"
+                   TextColor="DarkBlue"/>
+
+            <Entry Grid.Row="1"
+                   x:Name="PeerSearch" 
+                   Placeholder="Поиск собеседников..."
+                   ClearButtonVisibility="WhileEditing"/>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="2*,3*" ColumnSpacing="0" Padding="0">
+
+            <Border Grid.Column="0" 
+                    StrokeThickness="1" 
+                    Stroke="LightGray"
+                    Padding="5"
+                    BackgroundColor="White">
+
+                <Grid RowDefinitions="*,Auto">
+
+                    <CollectionView Grid.Row="0"
+                                    x:Name="PeersList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="PeersList_SelectionChanged">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="10">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer NumberOfTapsRequired="2" 
+                                                            Tapped="OnPeerDoubleTapped"/>
+                                    </Grid.GestureRecognizers>
+
+                                    <Grid RowDefinitions="Auto,Auto">
+                                        <Label Grid.Row="0"
+                                            Text="{Binding DisplayName}" 
+                                            FontSize="16" 
+                                            FontAttributes="Bold"/>
+                                        <Label Grid.Row="1"
+                                            Text="{Binding EndPoint.Address}" 
+                                            FontSize="12" 
+                                            TextColor="Gray"/>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Grid.Row="1"
+                            Text="Обновить список" 
+                            Clicked="OnRefreshClicked"
+                            BackgroundColor="DodgerBlue"
+                            TextColor="White"
+                            Margin="5"
+                            HeightRequest="40"/>
+
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" 
+                    StrokeThickness="1" 
+                    Stroke="LightGray"
+                    Padding="0"
+                    BackgroundColor="AliceBlue">
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <Label x:Name="ConversationHeader" 
+                        Grid.Row="0"
+                        Text="Выберите собеседника" 
+                        FontSize="16" 
+                        FontAttributes="Bold"
+                        Padding="10"
+                        BackgroundColor="LightBlue"
+                        TextColor="DarkBlue"/>
+
+                    <ScrollView x:Name="MessagesScrollView"
+                            Grid.Row="1">
+
+                        <Grid>
+                            <StackLayout x:Name="MessagesContainer" 
+                                        Padding="10" 
+                                        Spacing="10"
+                                        VerticalOptions="End"/>
+                        </Grid>
+                    </ScrollView>
+
+                    <Grid Grid.Row="2" 
+                        RowDefinitions="Auto,Auto" 
+                        Padding="5" 
+                        BackgroundColor="AliceBlue">
+
+                        <Border Grid.Row="0" 
+                                x:Name="EmojiPanel" 
+                                IsVisible="False"
+                                HeightRequest="200"
+                                StrokeThickness="1"
+                                Stroke="LightGray"
+                                Margin="0,0,0,5"
+                                BackgroundColor="White">
+
+                            <ScrollView>
+                                <Grid x:Name="EmojiGrid" 
+                                    Padding="5"
+                                    RowSpacing="2"
+                                    ColumnSpacing="2"/>
+                            </ScrollView>
+                        </Border>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="5">
+
+                            <Button Grid.Column="0" 
+                                    Text="😀" 
+                                    Clicked="OnEmojiToggleClicked"
+                                    WidthRequest="50"
+                                    BackgroundColor="DodgerBlue"
+                                    TextColor="White"/>
+
+                            <Entry Grid.Column="1"
+                                x:Name="MessageEntry" 
+                                Placeholder="Введите сообщение..."
+                                VerticalOptions="Center"
+                                BackgroundColor="White"
+                                TextChanged="OnMessageEntryTextChanged"/>
+
+                            <Button Grid.Column="2" 
+                                    Text="📎" 
+                                    Clicked="OnPickImage"
+                                    WidthRequest="50"
+                                    BackgroundColor="DodgerBlue"
+                                    TextColor="White"/>
+
+                            <Button Grid.Column="3" 
+                                    Text="➤" 
+                                    Clicked="OnSendClicked"
+                                    WidthRequest="60"
+                                    BackgroundColor="DodgerBlue"
+                                    TextColor="White"/>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

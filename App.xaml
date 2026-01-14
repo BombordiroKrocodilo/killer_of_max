@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="Killer_Of_MAX.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Killer_Of_MAX"
+    xmlns:conv="clr-namespace:Killer_Of_MAX.Converters">
+
+	<Application.Resources>
+
+        <ResourceDictionary>
+            <Color x:Key="PrimaryColor">#2E7D32</Color>
+			<Color x:Key="AccentColor">#4CAF50</Color>
+			<Color x:Key="TextColor">#212121</Color>
+			<Color x:Key="BackgroundColor">#FAFAFA</Color>
+
+			<Style TargetType="Label">
+				<Setter Property="TextColor" Value="{StaticResource TextColor}" />
+				<Setter Property="FontFamily" Value="OpenSansRegular" />
+			</Style>
+
+			<Style TargetType="Button">
+				<Setter Property="FontFamily" Value="OpenSansSemibold" />
+				<Setter Property="BackgroundColor" Value="{StaticResource AccentColor}" />
+				<Setter Property="TextColor" Value="White" />
+				<Setter Property="CornerRadius" Value="10" />
+				<Setter Property="Padding" Value="8,4" />
+			</Style>
+
+			<Style TargetType="Entry">
+				<Setter Property="FontFamily" Value="OpenSansRegular" />
+				<Setter Property="BackgroundColor" Value="#EEEEEE" />
+                <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+            </Style>
+ 
+			<conv:BoolToColorConverter x:Key="BoolToColorConverter" />
+			<conv:BytesToImageSourceConverter x:Key="BytesToImageSourceConverter" />
+			<conv:MsgTypeToBoolText x:Key="MsgTypeToBoolText" />
+			<conv:MsgTypeToBoolImage x:Key="MsgTypeToBoolImage" />
+		</ResourceDictionary>
+
+	</Application.Resources>
+</Application>
